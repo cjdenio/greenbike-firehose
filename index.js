@@ -28,8 +28,9 @@ setInterval(async () => {
 		if (stations[stationId].num_docks_available != newStations[stationId].num_docks_available) {
 			const bikeRented = newStations[stationId].num_docks_available > stations[stationId].num_docks_available
 			const diff = Math.abs(newStations[stationId].num_docks_available - stations[stationId].num_docks_available)
+			const time = new Date().toLocaleString()
 			console.log(
-				`Someone ${bikeRented ? "rented from" : "returned to"} ${stationInformation[stationId].name} (${stationInformation[stationId].region_id == "bcycle_greenbikeslc_region_37" ? "Ogden" : "SLC"}) (${diff} bike(s)). ${newStations[stationId].num_bikes_available}/${newStations[stationId].num_bikes_available + newStations[stationId].num_docks_available} docks filled.`
+				`${time} - Someone ${bikeRented ? "rented from" : "returned to"} ${stationInformation[stationId].name.trim()} (${stationInformation[stationId].region_id == "bcycle_greenbikeslc_region_37" ? "Ogden" : "SLC"}) (${diff} bike(s)). ${newStations[stationId].num_bikes_available}/${newStations[stationId].num_bikes_available + newStations[stationId].num_docks_available} docks filled.`
 			)
 		}
 	}
